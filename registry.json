@@ -1,0 +1,347 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "colossuskit-ui",
+  "homepage": "https://brajesh31-dev.github.io/colossuskit-ui/",
+  "items": [
+    {
+      "name": "password",
+      "type": "registry:file",
+      "title": "ColossusKit UI Password",
+      "description": "A password field set in a pair of steel blast doors with a monster in the doorway. Helicopters shoot at it as you type; the stronger the password, the further it is driven back and the tighter the doors close. A strong password shuts them and three clasps lock. One file of about 1.6 MB with its artwork inside it, no dependencies, defines <kaiju-password>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "input",
+        "password",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "password/password.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/password.js"
+        }
+      ],
+      "docs": "ColossusKit UI Password is a plain script that registers a custom element. Load /colossuskit-ui/password.js with a script tag (not a module), then use <kaiju-password></kaiju-password>. Read el.value for the text and listen for input. The text is deliberately left out of form data. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "accordion",
+      "type": "registry:file",
+      "title": "ColossusKit UI Accordion",
+      "description": "A three-row accordion (Story, Cast, Credits). Opening a row tears the paper and a different monster looks out of each: a stone crab, a horned harbor hatchling and a spiny urchin. One file of about 1.7 MB with its artwork inside it, no dependencies, defines <kaiju-accordion>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "accordion",
+        "disclosure",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "accordion/accordion.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/accordion.js"
+        }
+      ],
+      "docs": "ColossusKit UI Accordion is a plain script that registers a custom element. Load /colossuskit-ui/accordion.js with a script tag (not a module), then use <kaiju-accordion></kaiju-accordion>. Read el.value (\"story\", \"cast\", \"credits\" or \"\") and listen for change. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "progress",
+      "type": "registry:file",
+      "title": "ColossusKit UI Progress",
+      "description": "A vertical progress bar: a lattice tower that turns red from the ground up while a small monster climbs it and a helicopter circles the top. At 100% it reaches the top. One file of about 1.2 MB with its artwork inside it, no dependencies, defines <kaiju-progress>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "progress",
+        "loader",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "progress/progress.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/progress.js"
+        }
+      ],
+      "docs": "ColossusKit UI Progress is a plain script that registers a custom element. Load /colossuskit-ui/progress.js with a script tag (not a module), then use <kaiju-progress value=\"35\"></kaiju-progress>. Set el.value (0 to 100) from your own loader; it fires input and change. Works in forms with a name. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "drop",
+      "type": "registry:file",
+      "title": "ColossusKit UI File drop",
+      "description": "A red car carries your file. Drag it from the right and a giant toad sticks out its tongue. Let go on the tongue to attach the file, or press the car to play the whole bite. One file of about 1.3 MB with its artwork inside it, no dependencies, defines <kaiju-drop>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "file",
+        "upload",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "drop/drop.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/drop.js"
+        }
+      ],
+      "docs": "ColossusKit UI File drop is a plain script that registers a custom element. Load /colossuskit-ui/drop.js with a script tag (not a module), then use <kaiju-drop></kaiju-drop>. After a file has been fed, el.value is the File. Nothing is uploaded: the file stays in the page. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "checklist",
+      "type": "registry:file",
+      "title": "ColossusKit UI Checklist",
+      "description": "Four checkboxes beside an overhead model of four city blocks, with a one-eyed monster at the crossroads. Check a task and its tentacle comes down on that block; uncheck it and the block is rebuilt. One file of about 1.1 MB with its artwork inside it, no dependencies, defines <kaiju-checklist>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "checkbox",
+        "checklist",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "checklist/checklist.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/checklist.js"
+        }
+      ],
+      "docs": "ColossusKit UI Checklist is a plain script that registers a custom element. Load /colossuskit-ui/checklist.js with a script tag (not a module), then use <kaiju-checklist name=\"steps\" items=\"Script|Shoot|Edit|Export\"></kaiju-checklist>. el.value is an array of the checked names; it fires change. Works in forms with a name, one entry per checked box. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "radio",
+      "type": "registry:file",
+      "title": "ColossusKit UI Showtime",
+      "description": "A radio group of three showtimes under a cinema marquee skyline. Three spiky hatchlings sit along the rooftops; the one for the chosen showing wakes up in front of a red sun and attacks. One file of about 1.8 MB with its artwork inside it, no dependencies, defines <kaiju-radio>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "radio",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "radio/radio.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/radio.js"
+        }
+      ],
+      "docs": "ColossusKit UI Showtime is a plain script that registers a custom element. Load /colossuskit-ui/radio.js with a script tag (not a module), then use <kaiju-radio name=\"show\" value=\"18:30\"></kaiju-radio>. Read el.value (\"14:00\", \"18:30\" or \"21:45\") and listen for change. Works in forms with a name. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "send",
+      "type": "registry:file",
+      "title": "ColossusKit UI Send",
+      "description": "A hold-to-confirm button. You are in a cockpit over the city with a monster ahead in front of a red sun. Hold and you fly at it; let go early and you pull away. A full hold sends. One file of about 1.7 MB with its artwork inside it, no dependencies, defines <kaiju-send>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "button",
+        "hold",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "send/send.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/send.js"
+        }
+      ],
+      "docs": "ColossusKit UI Send is a plain script that registers a custom element. Load /colossuskit-ui/send.js with a script tag (not a module), then use <kaiju-send></kaiju-send>. Hold for about 1.7 s to confirm; it then fires a send event once. Releasing early cancels and fires nothing. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "agent",
+      "type": "registry:file",
+      "title": "ColossusKit UI Agent",
+      "description": "A status display for an AI agent with eight states (idle, loading, thinking, working, writing, paused, done, error). A giant one-eyed cicada over a town acts each one out. One file of about 2.2 MB with its artwork inside it, no dependencies, defines <kaiju-agent>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "status",
+        "agent",
+        "loader",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "agent/agent.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/agent.js"
+        }
+      ],
+      "docs": "ColossusKit UI Agent is a plain script that registers a custom element. Load /colossuskit-ui/agent.js with a script tag (not a module), then use <kaiju-agent value=\"idle\"></kaiju-agent>. Set el.value to idle, loading, thinking, working, writing, paused, done or error as your agent changes state. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "volume",
+      "type": "registry:file",
+      "title": "ColossusKit UI Volume",
+      "description": "A volume slider. A monster stands over a street in front of a red sun; the louder the setting, the wider it opens its mouth and the harder the roar hits the buildings. A button plays the roar. One file of about 1.3 MB with its artwork inside it, no dependencies, defines <kaiju-volume>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "slider",
+        "range",
+        "volume",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "volume/volume.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/volume.js"
+        }
+      ],
+      "docs": "ColossusKit UI Volume is a plain script that registers a custom element. Load /colossuskit-ui/volume.js with a script tag (not a module), then use <kaiju-volume value=\"62\"></kaiju-volume>. Read el.value (0 to 100); it fires input and change. Works in forms with a name. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "rating",
+      "type": "registry:file",
+      "title": "ColossusKit UI Rating",
+      "description": "A five-step rating made of paper lanterns hung under a shrine-town skyline. The ones you have given are lit red; a shaggy monster behind the rooftops reacts to the score. One file of about 1.3 MB with its artwork inside it, no dependencies, defines <kaiju-rating>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "rating",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "rating/rating.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/rating.js"
+        }
+      ],
+      "docs": "ColossusKit UI Rating is a plain script that registers a custom element. Load /colossuskit-ui/rating.js with a script tag (not a module), then use <kaiju-rating value=\"3\"></kaiju-rating>. Read el.value (1 to 5) and listen for change. Works in forms with a name. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "night",
+      "type": "registry:file",
+      "title": "ColossusKit UI Night",
+      "description": "A switch. On, it is night over a shrine town: lit pagoda windows, a full moon and a giant moth with eyes on its wings. Off, it is day and the moth is gone. One file of about 1.3 MB with its artwork inside it, no dependencies, defines <kaiju-night>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "switch",
+        "toggle",
+        "dark-mode",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "night/night.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/night.js"
+        }
+      ],
+      "docs": "ColossusKit UI Night is a plain script that registers a custom element. Load /colossuskit-ui/night.js with a script tag (not a module), then use <kaiju-night value=\"1\"></kaiju-night>. Read el.value (\"1\" on, \"0\" off) and listen for change. Works in forms with a name. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "takes",
+      "type": "registry:file",
+      "title": "ColossusKit UI Takes",
+      "description": "A number stepper from 0 to 5. Each step adds or removes one many-eyed hatchling from the rooftops, so the count is whoever is standing there. One file of about 1.3 MB with its artwork inside it, no dependencies, defines <kaiju-takes>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "stepper",
+        "number",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "takes/takes.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/takes.js"
+        }
+      ],
+      "docs": "ColossusKit UI Takes is a plain script that registers a custom element. Load /colossuskit-ui/takes.js with a script tag (not a module), then use <kaiju-takes value=\"3\"></kaiju-takes>. Read el.value (\"0\" to \"5\") and listen for change. Works in forms with a name. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "trim",
+      "type": "registry:file",
+      "title": "ColossusKit UI Trim",
+      "description": "A two-handled range slider on a strip of film, for trimming a 30-second clip. A sea serpent holds the start and a stone crab holds the end; move a handle and that side strikes across the bridge between them. One file of about 1.7 MB with its artwork inside it, no dependencies, defines <kaiju-trim>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "range",
+        "slider",
+        "video",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "trim/trim.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/trim.js"
+        }
+      ],
+      "docs": "ColossusKit UI Trim is a plain script that registers a custom element. Load /colossuskit-ui/trim.js with a script tag (not a module), then use <kaiju-trim value=\"6,24\"></kaiju-trim>. el.value is \"start,end\" in seconds (0 to 30); it fires input and change. Works in forms with a name. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "aperture",
+      "type": "registry:file",
+      "title": "ColossusKit UI Aperture",
+      "description": "A rotary dial seen from directly overhead. A monster stands in a round plaza ringed by tanks and buildings; as you turn the dial it turns with it and fires beams from its eyes, destroying one target for every stop. One file of about 0.8 MB with its artwork inside it, no dependencies, defines <kaiju-aperture>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "dial",
+        "knob",
+        "slider",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "aperture/aperture.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/aperture.js"
+        }
+      ],
+      "docs": "ColossusKit UI Aperture is a plain script that registers a custom element. Load /colossuskit-ui/aperture.js with a script tag (not a module), then use <kaiju-aperture value=\"4\"></kaiju-aperture>. el.value is the f-number, one of 22 stops from 1.4 to 16; it fires input and change. Works in forms with a name. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "weather",
+      "type": "registry:file",
+      "title": "ColossusKit UI Weather",
+      "description": "A three-way choice (clear, cloud, storm) as round enamel keys. Above them a giant owl sits in a forest town and the sky changes to match; when it moves, helicopters and fire trucks turn out and the town takes damage. One file of about 2.1 MB with its artwork inside it, no dependencies, defines <kaiju-weather>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "radio",
+        "segmented",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "weather/weather.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/weather.js"
+        }
+      ],
+      "docs": "ColossusKit UI Weather is a plain script that registers a custom element. Load /colossuskit-ui/weather.js with a script tag (not a module), then use <kaiju-weather value=\"cloud\"></kaiju-weather>. Read el.value (\"clear\", \"cloud\" or \"storm\") and listen for change. Works in forms with a name. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "scrub",
+      "type": "registry:file",
+      "title": "ColossusKit UI Scrubber",
+      "description": "An audio player: a play button, a waveform to scrub and the time. Above the waveform an express train runs along a viaduct with the playhead, past a giant crab straddling the line, while helicopters attack and buildings burn. One file of about 1.6 MB with its artwork inside it, no dependencies, defines <kaiju-scrub>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "audio",
+        "player",
+        "slider",
+        "kaiju",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "scrub/scrub.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/scrub.js"
+        }
+      ],
+      "docs": "ColossusKit UI Scrubber is a plain script that registers a custom element. Load /colossuskit-ui/scrub.js with a script tag (not a module), then use <kaiju-scrub src=\"track.mp3\"></kaiju-scrub>. With no src it plays its own 14-second track. el.value is the position in seconds; it fires input and change. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    }
+  ]
+}
