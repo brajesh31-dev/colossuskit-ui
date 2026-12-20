@@ -13,7 +13,7 @@ concurrency:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 28
+    timeout-minutes: 34
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,7 +26,7 @@ jobs:
           sha256sum -c tools/original-components.sha256
           node tools/build.mjs --check
           node tools/docs.mjs --check
-          for control in ticket-punch splice-tray marquee-index seat-map frame-compare subtitle-frame; do node "making-of/$control/bundle.mjs" --check; done
+          for control in ticket-punch splice-tray marquee-index seat-map frame-compare subtitle-frame intermission-clock soundstage-marker program-pocket; do node "making-of/$control/bundle.mjs" --check; done
       - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
       - run: npx --no-install playwright-core install --with-deps chromium
       - name: Check the card's visible contact targets and native behavior
@@ -41,6 +41,10 @@ jobs:
           node making-of/frame-compare/test.mjs
           node making-of/subtitle-frame/test.mjs
           node tools/test-matinee-gallery.mjs
+          node making-of/intermission-clock/test.mjs
+          node making-of/soundstage-marker/test.mjs
+          node making-of/program-pocket/test.mjs
+          node tools/test-lobby-gallery.mjs
       - uses: actions/upload-artifact@v7
         with:
           name: colossus-companion-gallery-proofs
