@@ -1,0 +1,40 @@
+name: Verify ColossusKit Ticket Punch
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: colossuskit-ticket-punch-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Check original components and deterministic build output
+        run: |
+          sha256sum -c tools/original-components.sha256
+          node tools/build.mjs --check
+          node tools/docs.mjs --check
+          node making-of/ticket-punch/bundle.mjs --check
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+      - run: npx --no-install playwright-core install --with-deps chromium
+      - name: Check the card's visible contact targets and native behavior
+        env:
+          SHOTS: ${{ runner.temp }}/ticket-punch-shots
+        run: node tools/test-ticket-punch.mjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ticket-punch-desktop-and-phone
+          path: ${{ runner.temp }}/ticket-punch-shots/*.png
+          if-no-files-found: error
