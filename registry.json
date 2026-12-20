@@ -530,6 +530,68 @@
         }
       ],
       "docs": "ColossusKit UI Program Pocket is a plain script that registers a custom element. Load /colossuskit-ui/program-pocket.js with a script tag (not a module), then use <kaiju-program-pocket></kaiju-program-pocket>. Read el.open or listen for change. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "billboard-calendar",
+      "type": "registry:file",
+      "title": "ColossusKit UI Billboard Calendar",
+      "description": "Seven native date plates sit in a modeled cinema bulletin frame. Use its scarlet knobs to browse weeks without committing a date. One file of about 0.1 MB with its artwork inside it, no dependencies, defines <kaiju-billboard-calendar>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "kaiju",
+        "animation",
+        "calendar",
+        "form"
+      ],
+      "files": [
+        {
+          "path": "billboard-calendar/billboard-calendar.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/billboard-calendar.js"
+        }
+      ],
+      "docs": "ColossusKit UI Billboard Calendar is a plain script that registers a custom element. Load /colossuskit-ui/billboard-calendar.js with a script tag (not a module), then use <kaiju-billboard-calendar name=\"screening-date\" week=\"2026-12-21\"></kaiju-billboard-calendar>. The chosen value is an ISO date. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "poster-rack",
+      "type": "registry:file",
+      "title": "ColossusKit UI Poster Rack",
+      "description": "Three independent original posters ride into view on a practical display. A physical knob or sweep of the framed poster moves the selection. One file of about 0.3 MB with its artwork inside it, no dependencies, defines <kaiju-poster-rack>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "kaiju",
+        "animation",
+        "carousel",
+        "form"
+      ],
+      "files": [
+        {
+          "path": "poster-rack/poster-rack.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/poster-rack.js"
+        }
+      ],
+      "docs": "ColossusKit UI Poster Rack is a plain script that registers a custom element. Load /colossuskit-ui/poster-rack.js with a script tag (not a module), then use <kaiju-poster-rack name=\"poster\" value=\"ferry\"></kaiju-poster-rack>. Read el.value for the settled poster ID and listen for change. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "reel-label-press",
+      "type": "registry:file",
+      "title": "ColossusKit UI Reel Label Press",
+      "description": "An original miniature reel printer feeds a real label only when the browser confirms copying. If clipboard permission is denied, its manual selection fallback is available. One file of about 0.2 MB with its artwork inside it, no dependencies, defines <kaiju-reel-label-press>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "kaiju",
+        "animation",
+        "clipboard"
+      ],
+      "files": [
+        {
+          "path": "reel-label-press/reel-label-press.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/reel-label-press.js"
+        }
+      ],
+      "docs": "ColossusKit UI Reel Label Press is a plain script that registers a custom element. Load /colossuskit-ui/reel-label-press.js with a script tag (not a module), then use <kaiju-reel-label-press copy-text=\"REEL 06-A\"></kaiju-reel-label-press>. Listen for copy-success or select the label manually if copying is blocked. More: https://brajesh31-dev.github.io/colossuskit-ui/"
     }
   ]
 }
