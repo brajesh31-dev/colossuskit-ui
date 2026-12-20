@@ -16,7 +16,7 @@ const put = (rel, next) => {
 const mb = (id) => (statSync(join(root, id, id + '.js')).size / 1048576).toFixed(1);
 const table = (head, rows) => `| ${head.join(' | ')} |\n|${head.map(() => '---').join('|')}|\n` + rows.map((r) => `| ${r.join(' | ')} |`).join('\n');
 
-for (const c of SPEC) {
+for (const c of SPEC.filter(c => !c.standalone)) {
   // ---- the folder's README
   put(`${c.id}/README.md`, `# ${c.name}
 
@@ -125,7 +125,7 @@ const SHAPE = { password: 0.686, accordion: 0.686, progress: 1.25, drop: 0.667, 
 const plain = (s) => s.replace(/\*\*/g, '').replace(/`/g, '');
 put('gallery/items.js', `// Written by tools/docs.mjs from tools/spec.mjs. Edit the spec, not this file.
 const REPO = ${JSON.stringify(REPO)};
-const ITEMS = ${JSON.stringify(SPEC.map((c) => ({ id: c.id, name: c.name, tag: c.tag, sub: c.sub, html: c.demo.html.replace(' id="el"', ''), hint: c.demo.hint, shape: SHAPE[c.id], narrow: c.id === 'weather', mb: mb(c.id), wire: [c.docs.replace(/^then use /, 'Use '), ...c.notes.map(plain)] })), null, 1)};
+const ITEMS = ${JSON.stringify(SPEC.map((c) => ({ id: c.id, name: c.name, tag: c.tag, sub: c.sub, html: c.demo.html.replace(' id="el"', ''), hint: c.demo.hint, shape: c.demo.shape ?? SHAPE[c.id], narrow: c.id === 'weather', ...(c.demo.wide ? {wide:true} : {}), mb: mb(c.id), wire: [c.docs.replace(/^then use /, 'Use '), ...c.notes.map(plain)] })), null, 1)};
 `);
 
 // ---- registry.json, for `npx shadcn add brajesh31-dev/colossuskit-ui/NAME`
@@ -143,7 +143,7 @@ put('registry.json', JSON.stringify({
 // ---- llms.txt
 put('llms.txt', `# ColossusKit UI
 
-> Sixteen ordinary UI controls staged as scenes from a 1960s monster movie shot on miniatures: the password field is a pair of blast doors with something behind them, the progress bar is a tower being climbed, the file drop is a toad with a road for a tongue. Each is one plain script that registers a form-ready custom element, with its artwork inside it: no dependencies, no build step, no other files to fetch. MIT licensed.
+> ${SPEC.length} ordinary UI controls staged as scenes from a 1960s monster movie shot on miniatures: the password field is a pair of blast doors with something behind them, the progress bar is a tower being climbed, the file drop is a toad with a road for a tongue. Each is one plain script that registers a form-ready custom element, with its artwork inside it: no dependencies, no build step, no other files to fetch. MIT licensed.
 
 Live gallery: ${SITE}
 Source: https://github.com/${REPO}
@@ -156,7 +156,7 @@ ${SPEC.map((c) => `- [${c.name}](${SITE}${c.id}/${c.id}.js): ${c.desc} \`<${c.ta
 
 Install any one with the shadcn CLI: \`npx shadcn add ${REPO}/NAME\`, where NAME is ${SPEC.map((c) => c.id).join(', ')}. The file lands in \`public/colossuskit-ui/\`.
 
-Each fills the width it is given up to about 490 pixels. They are made for a light, warm paper background (#f5f1e7). Most are form-associated: give one a name and it is sent with its form. They fire input and change like native controls. Volume and Scrubber make sound, only after a button is pressed. Everything holds still for prefers-reduced-motion.
+Each fills its available width. The original controls use up to 490 pixels; wider scenes state their size. They are made for a light, warm paper background (#f5f1e7). Most are form-associated: give one a name and it is sent with its form. They fire input and change like native controls. Volume and Scrubber make sound, only after a button is pressed. Everything holds still for prefers-reduced-motion.
 
 ## The skill
 
