@@ -253,4 +253,12 @@ export const SPEC = [
     happens: [['press play', 'the track plays and the train crosses the viaduct with it; the bars behind the playhead turn red'], ['scrub', 'the train follows your hand along the line'], ['as it goes', 'helicopters fire, buildings along the line are hit, and smoke rises from them and drifts off'], ['the end', 'the train stops at the far end and Play is ready to start again']],
     limits: ['**Scrubbing writes a long decimal,** not a whole second. Round `el.value` if you show it.'],
   },
+  {
+    id: 'ticket-punch', name: 'Ticket Punch', tag: 'kaiju-ticket-punch', standalone: true, categories: ['kaiju','animation','form'],
+    sub: 'The Bijou clerk punches your matinee ticket.',
+    desc: 'A scale-model ticket window with a real press. Push the vermilion grip; the ticket is punched at contact and a chad drops.',
+    docs: 'then use <kaiju-ticket-punch name="admission"></kaiju-ticket-punch>. Read el.value (0 or 1) or listen for change. A named field submits only a punched ticket.',
+    demo: { html: '<kaiju-ticket-punch id="el" name="admission" ticket="BALC C-07"></kaiju-ticket-punch>', hint: 'Tap the scarlet grip to punch it. Tap the stub to load a fresh ticket; Escape cancels a stroke.', shape: 0.589, wide: true },
+    notes: ['Keyboard, touch, disabled and form reset use native controls.', 'Optional synthesized contact effects. Reduced motion preserves the outcome.'],
+  },
 ];
