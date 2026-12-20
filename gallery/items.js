@@ -274,5 +274,40 @@ const ITEMS = [
    "Keyboard, touch, disabled and form reset use native controls.",
    "Optional synthesized contact effects. Reduced motion preserves the outcome."
   ]
+ },
+ {
+  "id": "splice-tray",
+  "name": "Splice Tray",
+  "tag": "kaiju-splice-tray",
+  "sub": "Reorder three theater reels in an editor’s metal tray.",
+  "html": "<kaiju-splice-tray name=\"reels\" value=\"a,b,c\" sound></kaiju-splice-tray>",
+  "hint": "Drag a tin between slots or tap two tins. Space picks up or commits, arrow keys move, and Escape cancels.",
+  "shape": 0.568,
+  "narrow": false,
+  "wide": true,
+  "mb": "0.2",
+  "wire": [
+   "Use <kaiju-splice-tray name=\"reels\"></kaiju-splice-tray>. Read el.value for the committed order; listen for change.",
+   "Name supplies the form field. Lifting previews placement only; input commits on drop.",
+   "There are real large labels for touch and keyboard; animation respects reduced motion."
+  ]
+ },
+ {
+  "id": "marquee-index",
+  "name": "Marquee Index",
+  "tag": "kaiju-marquee-index",
+  "sub": "Find a screening on the theater’s porcelain letterboard.",
+  "html": "<kaiju-marquee-index name=\"screening\"></kaiju-marquee-index>",
+  "hint": "Type molt, then tap Midnight Molt. Keyboard navigation reaches and commits the same result.",
+  "shape": 0.578,
+  "narrow": false,
+  "wide": true,
+  "phoneShape": 0.847,
+  "mb": "0.4",
+  "wire": [
+   "Use <kaiju-marquee-index name=\"screening\"></kaiju-marquee-index>. Read el.value for the selected title ID; listen for change.",
+   "Text filters the board but does not submit a value. A chosen screening is supplied under the component’s name.",
+   "Real input and result buttons, with keyboard, touch and reduced motion."
+  ]
  }
 ];
