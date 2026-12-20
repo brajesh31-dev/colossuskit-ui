@@ -342,6 +342,26 @@
         }
       ],
       "docs": "ColossusKit UI Scrubber is a plain script that registers a custom element. Load /colossuskit-ui/scrub.js with a script tag (not a module), then use <kaiju-scrub src=\"track.mp3\"></kaiju-scrub>. With no src it plays its own 14-second track. el.value is the position in seconds; it fires input and change. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "ticket-punch",
+      "type": "registry:file",
+      "title": "ColossusKit UI Ticket Punch",
+      "description": "A scale-model ticket window with a real press. Push the vermilion grip; the ticket is punched at contact and a chad drops. One file of about 0.1 MB with its artwork inside it, no dependencies, defines <kaiju-ticket-punch>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "kaiju",
+        "animation",
+        "form"
+      ],
+      "files": [
+        {
+          "path": "ticket-punch/ticket-punch.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/ticket-punch.js"
+        }
+      ],
+      "docs": "ColossusKit UI Ticket Punch is a plain script that registers a custom element. Load /colossuskit-ui/ticket-punch.js with a script tag (not a module), then use <kaiju-ticket-punch name=\"admission\"></kaiju-ticket-punch>. Read el.value (0 or 1) or listen for change. A named field submits only a punched ticket. More: https://brajesh31-dev.github.io/colossuskit-ui/"
     }
   ]
 }
