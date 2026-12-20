@@ -13,7 +13,7 @@ concurrency:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 21
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,15 +26,19 @@ jobs:
           sha256sum -c tools/original-components.sha256
           node tools/build.mjs --check
           node tools/docs.mjs --check
-          node making-of/ticket-punch/bundle.mjs --check
+          for control in ticket-punch splice-tray marquee-index; do node "making-of/$control/bundle.mjs" --check; done
       - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
       - run: npx --no-install playwright-core install --with-deps chromium
       - name: Check the card's visible contact targets and native behavior
         env:
           SHOTS: ${{ runner.temp }}/ticket-punch-shots
-        run: node tools/test-ticket-punch.mjs
+        run: |
+          node tools/test-ticket-punch.mjs
+          node making-of/splice-tray/test.mjs
+          node making-of/marquee-index/test.mjs
+          node tools/test-companion-gallery.mjs
       - uses: actions/upload-artifact@v7
         with:
-          name: ticket-punch-desktop-and-phone
+          name: first-three-colossus-companions
           path: ${{ runner.temp }}/ticket-punch-shots/*.png
           if-no-files-found: error
