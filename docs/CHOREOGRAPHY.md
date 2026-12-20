@@ -16,6 +16,9 @@ The companion controls take the original gallery's miniature-set approach: physi
 | [Billboard Calendar](../making-of/billboard-calendar/CHOREOGRAPHY.md) | Tap a visible date plate or browse with a red knob. | The porcelain date seats in scarlet only after selection; paging alone leaves the value unchanged. |
 | [Poster Rack](../making-of/poster-rack/CHOREOGRAPHY.md) | Swipe a full poster or use the physical arrows. | The frame moves on rollers, then the settled poster becomes the value. |
 | [Reel Label Press](../making-of/reel-label-press/CHOREOGRAPHY.md) | Press the label press’s wheel deliberately. | Successful copying releases the stock. Denial leaves it blank and offers a manual option. |
+| [Cue Points](../making-of/cue-points/CHOREOGRAPHY.md) | Move the cursor and press the physical cue key. | The mark appears at contact and remains when the cursor moves away. |
+| [Patch Bay](../making-of/patch-bay/CHOREOGRAPHY.md) | Arm a real socket, then choose a destination. | A loose lead is preview only. Seating the plug commits one exact route. |
+| [Lens Loupe](../making-of/lens-loupe/CHOREOGRAPHY.md) | Move the broad optical barrel over one still. | The glass magnifies the same local pixels; the on-release position and zoom are form values. |
 
 ## Keep it tactile
 
