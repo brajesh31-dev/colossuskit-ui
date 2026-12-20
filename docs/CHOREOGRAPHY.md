@@ -13,6 +13,9 @@ The companion controls take the original gallery's miniature-set approach: physi
 | [Intermission Clock](../making-of/intermission-clock/CHOREOGRAPHY.md) | Push the red plunger or its keyboard equivalent. | The hand follows real remaining time; pause holds and reset returns to the cue. |
 | [Soundstage Marker](../making-of/soundstage-marker/CHOREOGRAPHY.md) | Move a real blocking mark under the stage lights. | A preview can be reversed; FormData records only the committed pair. |
 | [Program Pocket](../making-of/program-pocket/CHOREOGRAPHY.md) | Pull the program tab. | The contextual sheet emerges and can be dismissed without changing unrelated controls. |
+| [Billboard Calendar](../making-of/billboard-calendar/CHOREOGRAPHY.md) | Tap a visible date plate or browse with a red knob. | The porcelain date seats in scarlet only after selection; paging alone leaves the value unchanged. |
+| [Poster Rack](../making-of/poster-rack/CHOREOGRAPHY.md) | Swipe a full poster or use the physical arrows. | The frame moves on rollers, then the settled poster becomes the value. |
+| [Reel Label Press](../making-of/reel-label-press/CHOREOGRAPHY.md) | Press the label press’s wheel deliberately. | Successful copying releases the stock. Denial leaves it blank and offers a manual option. |
 
 ## Keep it tactile
 
