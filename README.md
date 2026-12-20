@@ -72,9 +72,9 @@ For the replacement-audio edition, use [v1.0.0 on GitHub](https://github.com/bra
 Each is a single file that defines an element. Install it with the shadcn CLI, which puts the file in `public/colossuskit-ui/`:
 
 ```sh
-npx shadcn add brajesh31-dev/colossuskit-ui/password
-npx shadcn add brajesh31-dev/colossuskit-ui/progress
-npx shadcn add brajesh31-dev/colossuskit-ui/aperture
+npx shadcn add https://gcore.jsdelivr.net/gh/brajesh31-dev/colossuskit-ui@v1.0.0/r/password.json
+npx shadcn add https://cdn.jsdelivr.net/gh/brajesh31-dev/colossuskit-ui@v1.0.0/r/progress.json
+npx shadcn add https://cdn.jsdelivr.net/gh/brajesh31-dev/colossuskit-ui@v1.0.0/r/aperture.json
 # ...accordion, drop, checklist, radio, send, agent, volume, rating, night, takes, trim, weather, scrub
 ```
 
