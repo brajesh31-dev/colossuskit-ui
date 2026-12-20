@@ -1,6 +1,6 @@
 # ColossusKit UI
 
-Twenty-eight ordinary UI controls, each staged as a scene from a monster movie shot on miniatures. The password field is a pair of blast doors with something behind them. The progress bar is a tower being climbed. The file drop is a toad with a road for a tongue. Under every scene is a real control, so they work with a keyboard and inside a form.
+Thirty-one ordinary UI controls, each staged as a scene from a monster movie shot on miniatures. The password field is a pair of blast doors with something behind them. The progress bar is a tower being climbed. The file drop is a toad with a road for a tongue. Under every scene is a real control, so they work with a keyboard and inside a form.
 
 Each one is a single file that defines a custom element, with its monster, scenery and sound inside it, so there is nothing else to fetch. No dependencies, no build step for you. The code is MIT licensed. See [sound credits](SOUND-CREDITS.md) for the embedded audio.
 
@@ -8,7 +8,7 @@ Each one is a single file that defines a custom element, with its monster, scene
 
 By [Brajesh Kumar (@brajesh31-dev)](https://github.com/brajesh31-dev)
 
-## The twenty-eight
+## The thirty-one
 
 | | element | the scene |
 |---|---|---|
@@ -40,6 +40,9 @@ By [Brajesh Kumar (@brajesh31-dev)](https://github.com/brajesh31-dev)
 | [Billboard Calendar](billboard-calendar/) | `<kaiju-billboard-calendar>` | Choose a date on the Bijou’s porcelain week board. |
 | [Poster Rack](poster-rack/) | `<kaiju-poster-rack>` | Change the full poster on a miniature lobby roller rack. |
 | [Reel Label Press](reel-label-press/) | `<kaiju-reel-label-press>` | Copy a reel ID with a physical adhesive label printer. |
+| [Cue Points](cue-points/) | `<kaiju-cue-points>` | Mark cue times on a miniature film editing bench. |
+| [Patch Bay](patch-bay/) | `<kaiju-patch-bay>` | Patch a rehearsal signal on a miniature booth panel. |
+| [Lens Loupe](lens-loupe/) | `<kaiju-lens-loupe>` | Move a physical loupe over a single contact still. |
 
 ## The look
 
@@ -58,7 +61,7 @@ python3 -m http.server 8000     # from this folder
 # open http://localhost:8000/
 ```
 
-That opens the gallery with all twenty-eight live. Each folder also has its own demo page.
+That opens the gallery with all thirty-one live. Each folder also has its own demo page.
 
 ## Use one
 
