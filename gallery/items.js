@@ -257,5 +257,22 @@ const ITEMS = [
    "It plays sound, only after Play is pressed. The built-in track is a short piece of monster-movie effects made for this set.",
    "The waveform is not analysed for you. For your own track, pass peaks (and duration) or the bars keep the built-in track's shape."
   ]
+ },
+ {
+  "id": "ticket-punch",
+  "name": "Ticket Punch",
+  "tag": "kaiju-ticket-punch",
+  "sub": "The Bijou clerk punches your matinee ticket.",
+  "html": "<kaiju-ticket-punch name=\"admission\" ticket=\"BALC C-07\"></kaiju-ticket-punch>",
+  "hint": "Tap the scarlet grip to punch it. Tap the stub to load a fresh ticket; Escape cancels a stroke.",
+  "shape": 0.589,
+  "narrow": false,
+  "wide": true,
+  "mb": "0.1",
+  "wire": [
+   "Use <kaiju-ticket-punch name=\"admission\"></kaiju-ticket-punch>. Read el.value (0 or 1) or listen for change. A named field submits only a punched ticket.",
+   "Keyboard, touch, disabled and form reset use native controls.",
+   "Optional synthesized contact effects. Reduced motion preserves the outcome."
+  ]
  }
 ];
