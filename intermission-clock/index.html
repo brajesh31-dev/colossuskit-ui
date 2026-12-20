@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intermission Clock · ColossusKit UI</title>
+<style>
+:root{background:#f5f1e7;color:#181713;font:16px/1.45 system-ui,sans-serif}body{max-width:820px;padding:24px 16px;margin:auto}h1{font:italic 900 clamp(2rem,8vw,5rem)/.9 "Arial Black",sans-serif;text-transform:uppercase;margin:.35em 0}.sub{color:#5d554a}.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.bar a{border:2px solid #181713;padding:.42rem .7rem;color:#181713;background:transparent;font:italic 800 1rem/1.1 system-ui,sans-serif;text-transform:uppercase}form{margin:20px 0 10px}kaiju-intermission-clock{margin:auto}:focus-visible{outline:2px solid #b62415;outline-offset:3px}.embed h1,.embed .sub,.embed .bar,.embed .output{display:none}.embed{padding:0}
+</style>
+<body>
+<h1>Intermission Clock</h1>
+<p class="sub">The red plunger starts or pauses a real 45-second intermission. The engraved Reset plate returns the hand to its cue.</p>
+<div class="bar"><a href="../gallery/#intermission-clock">Gallery</a><a href="./README.md">Docs</a></div>
+<form aria-label="Intermission demo"><kaiju-intermission-clock name="seconds" duration="45"></kaiju-intermission-clock></form>
+<p class="output" aria-live="polite">Waiting to start.</p>
+<script src="intermission-clock.js"></script>
+<script>
+if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');
+const form=document.querySelector('form'),el=form.firstElementChild,result=document.querySelector('.output');
+form.addEventListener('submit',e=>e.preventDefault());el.addEventListener('change',e=>{result.textContent=e.detail.action+': '+e.detail.value+' seconds';});el.addEventListener('complete',()=>{result.textContent='Intermission is complete.';});
+</script>
+</body>
+</html>
