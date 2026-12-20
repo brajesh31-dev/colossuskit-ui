@@ -10,6 +10,9 @@ The companion controls take the original gallery's miniature-set approach: physi
 | [Seat Map](../making-of/seat-map/CHOREOGRAPHY.md) | Tap the actual upholstered chair or use Space/Enter. | The fold ends in scarlet, then exact seat IDs are available to the form. |
 | [Frame Compare](../making-of/frame-compare/CHOREOGRAPHY.md) | Move the scarlet carriage across two registered exposures. | The seam follows the carriage; the form value commits when the gesture ends. |
 | [Subtitle Frame](../making-of/subtitle-frame/CHOREOGRAPHY.md) | Type on the ivory slip. | The projected characters follow the textarea; focus illuminates the booth’s scarlet lamp. |
+| [Intermission Clock](../making-of/intermission-clock/CHOREOGRAPHY.md) | Push the red plunger or its keyboard equivalent. | The hand follows real remaining time; pause holds and reset returns to the cue. |
+| [Soundstage Marker](../making-of/soundstage-marker/CHOREOGRAPHY.md) | Move a real blocking mark under the stage lights. | A preview can be reversed; FormData records only the committed pair. |
+| [Program Pocket](../making-of/program-pocket/CHOREOGRAPHY.md) | Pull the program tab. | The contextual sheet emerges and can be dismissed without changing unrelated controls. |
 
 ## Keep it tactile
 
