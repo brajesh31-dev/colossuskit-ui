@@ -407,5 +407,54 @@ const ITEMS = [
    "Use <kaiju-program-pocket></kaiju-program-pocket>. Read el.open or listen for change.",
    "The popover opens from a real tab and preserves keyboard focus. Programmatic open changes are silent."
   ]
+ },
+ {
+  "id": "billboard-calendar",
+  "name": "Billboard Calendar",
+  "tag": "kaiju-billboard-calendar",
+  "sub": "Choose a date on the Bijou’s porcelain week board.",
+  "html": "<kaiju-billboard-calendar name=\"screening-date\" week=\"2026-12-21\" unavailable=\"2026-12-24\"></kaiju-billboard-calendar>",
+  "hint": "Tap a date to choose it. Red knobs browse weeks; the crossed-out date is unavailable.",
+  "shape": 0.547,
+  "narrow": false,
+  "wide": true,
+  "mb": "0.1",
+  "wire": [
+   "Use <kaiju-billboard-calendar name=\"screening-date\" week=\"2026-12-21\"></kaiju-billboard-calendar>. The chosen value is an ISO date.",
+   "Browsing does not select a date. UTC arithmetic preserves exact days across months and years."
+  ]
+ },
+ {
+  "id": "poster-rack",
+  "name": "Poster Rack",
+  "tag": "kaiju-poster-rack",
+  "sub": "Change the full poster on a miniature lobby roller rack.",
+  "html": "<kaiju-poster-rack name=\"poster\" value=\"ferry\"></kaiju-poster-rack>",
+  "hint": "Sweep a whole poster sideways, or press the Previous and Next poster knobs.",
+  "shape": 0.568,
+  "narrow": false,
+  "wide": true,
+  "mb": "0.3",
+  "wire": [
+   "Use <kaiju-poster-rack name=\"poster\" value=\"ferry\"></kaiju-poster-rack>. Read el.value for the settled poster ID and listen for change.",
+   "Short pulls cancel. The chosen poster is committed once and serialized under its name."
+  ]
+ },
+ {
+  "id": "reel-label-press",
+  "name": "Reel Label Press",
+  "tag": "kaiju-reel-label-press",
+  "sub": "Copy a reel ID with a physical adhesive label printer.",
+  "html": "<kaiju-reel-label-press copy-text=\"REEL 06-A\"></kaiju-reel-label-press>",
+  "hint": "Press the red wheel to copy the fictional reel ID. If the browser blocks the clipboard, choose Select label.",
+  "shape": 0.611,
+  "narrow": false,
+  "wide": true,
+  "phoneShape": 0.855,
+  "mb": "0.2",
+  "wire": [
+   "Use <kaiju-reel-label-press copy-text=\"REEL 06-A\"></kaiju-reel-label-press>. Listen for copy-success or select the label manually if copying is blocked.",
+   "Nothing writes automatically or submits a form. The stock feeds only after actual asynchronous clipboard success."
+  ]
  }
 ];
