@@ -8,12 +8,12 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: colossuskit-ticket-punch-${{ github.ref }}
+  group: colossuskit-companions-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  browser:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 38
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,36 +21,69 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Check original components and deterministic build output
+      - name: Verify original components and deterministic output
         run: |
           sha256sum -c tools/original-components.sha256
           node tools/build.mjs --check
           node tools/docs.mjs --check
-          for control in ticket-punch splice-tray marquee-index seat-map frame-compare subtitle-frame intermission-clock soundstage-marker program-pocket billboard-calendar poster-rack reel-label-press; do node "making-of/$control/bundle.mjs" --check; done
+          for control in ticket-punch splice-tray marquee-index seat-map frame-compare subtitle-frame intermission-clock soundstage-marker program-pocket billboard-calendar poster-rack reel-label-press cue-points patch-bay lens-loupe; do node "making-of/$control/bundle.mjs" --check; done
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [props-a, props-b, props-c, gallery-early, gallery-late]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
       - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
       - run: npx --no-install playwright-core install --with-deps chromium
-      - name: Check the card's visible contact targets and native behavior
+      - name: Check physical contacts, accessibility and committed values
         env:
-          SHOTS: ${{ runner.temp }}/ticket-punch-shots
+          SHOTS: ${{ runner.temp }}/colossus-shots
+          SHARD: ${{ matrix.shard }}
         run: |
-          node tools/test-ticket-punch.mjs
-          node making-of/splice-tray/test.mjs
-          node making-of/marquee-index/test.mjs
-          node tools/test-companion-gallery.mjs
-          node making-of/seat-map/test.mjs
-          node making-of/frame-compare/test.mjs
-          node making-of/subtitle-frame/test.mjs
-          node tools/test-matinee-gallery.mjs
-          node making-of/intermission-clock/test.mjs
-          node making-of/soundstage-marker/test.mjs
-          node making-of/program-pocket/test.mjs
-          node tools/test-lobby-gallery.mjs
-          node making-of/billboard-calendar/test.mjs
-          node making-of/poster-rack/test.mjs
-          node making-of/reel-label-press/test.mjs
-          node tools/test-schedule-gallery.mjs
+          case "$SHARD" in
+            props-a)
+              node making-of/splice-tray/test.mjs
+              node making-of/marquee-index/test.mjs
+              node making-of/seat-map/test.mjs
+              node making-of/frame-compare/test.mjs
+              node making-of/subtitle-frame/test.mjs
+              ;;
+            props-b)
+              node making-of/intermission-clock/test.mjs
+              node making-of/soundstage-marker/test.mjs
+              node making-of/program-pocket/test.mjs
+              node making-of/billboard-calendar/test.mjs
+              node making-of/poster-rack/test.mjs
+              ;;
+            props-c)
+              node making-of/reel-label-press/test.mjs
+              node making-of/cue-points/test.mjs
+              node making-of/patch-bay/test.mjs
+              node making-of/lens-loupe/test.mjs
+              ;;
+            gallery-early)
+              node tools/test-ticket-punch.mjs
+              node tools/test-companion-gallery.mjs
+              node tools/test-matinee-gallery.mjs
+              ;;
+            gallery-late)
+              node tools/test-lobby-gallery.mjs
+              node tools/test-schedule-gallery.mjs
+              node tools/test-finale-gallery.mjs
+              ;;
+            *) exit 1 ;;
+          esac
       - uses: actions/upload-artifact@v7
+        if: startsWith(matrix.shard, 'gallery')
         with:
-          name: colossus-companion-gallery-proofs
-          path: ${{ runner.temp }}/ticket-punch-shots/*.png
+          name: colossus-${{ matrix.shard }}-mobile-and-desktop
+          path: ${{ runner.temp }}/colossus-shots/*.png
           if-no-files-found: error
