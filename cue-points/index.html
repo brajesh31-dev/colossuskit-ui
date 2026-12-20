@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cue Points · ColossusKit UI</title>
+<style>
+:root{background:#f5f1e7;color:#181713;font:16px/1.45 system-ui,sans-serif}body{max-width:820px;padding:24px 16px;margin:auto}h1{font:italic 900 clamp(2rem,8vw,5rem)/.9 "Arial Black",sans-serif;text-transform:uppercase;margin:.35em 0}.sub{color:#5d554a}.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.bar a{border:2px solid #181713;padding:.42rem .7rem;color:#181713;background:transparent;font:italic 800 1rem/1.1 system-ui,sans-serif;text-transform:uppercase}form{margin:20px 0 10px}kaiju-cue-points{margin:auto}:focus-visible{outline:2px solid #b62415;outline-offset:3px}.embed h1,.embed .sub,.embed .bar,.embed .output{display:none}.embed{padding:0}
+</style>
+<body>
+<h1>Cue Points</h1>
+<p class="sub">Move the red playhead on the editing rail, then press Mark cue. The scene stores only the cue positions, not audio or a playing timeline.</p>
+<div class="bar"><a href="../gallery/#cue-points">Gallery</a><a href="./README.md">Docs</a></div>
+<form aria-label="Cue points demo"><kaiju-cue-points name="cues" value="9,21"></kaiju-cue-points></form>
+<p class="output" aria-live="polite"></p>
+<script src="cue-points.js"></script>
+<script>
+if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');
+const f=document.querySelector('form'),e=f.firstElementChild,o=document.querySelector('.output');
+function read(){o.textContent='Marked: '+(new FormData(f).get('cues')||'none');}
+f.addEventListener('submit',ev=>ev.preventDefault());e.addEventListener('change',read);read();
+</script>
+</body>
+</html>
