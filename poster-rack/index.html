@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poster Rack · ColossusKit UI</title>
+<style>
+:root{background:#f5f1e7;color:#181713;font:16px/1.45 system-ui,sans-serif}*{box-sizing:border-box}
+body{max-width:792px;padding:24px 16px;margin:auto}h1{font:italic 900 clamp(2rem,8vw,5rem)/.9 "Arial Black",sans-serif;text-transform:uppercase;margin:.35em 0}.sub{color:#5d554a;max-width:35em}
+.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.bar a,.bar button{border:2px solid #181713;padding:.42rem .7rem;color:#181713;background:transparent;font:italic 800 1rem/1.1 system-ui,sans-serif;text-transform:uppercase}
+.bar button{background:#181713;color:#f5f1e7;cursor:pointer}form{margin:20px 0 10px}:focus-visible{outline:2px solid #b62415;outline-offset:3px}
+.embed h1,.embed .sub,.embed .bar,.embed .output{display:none}.embed{padding:0}.embed form{margin:0}
+</style>
+<body>
+<h1>Poster Rack</h1>
+<p class="sub">Swipe the lobby poster on its rollers, or use the two visible arrow knobs.</p>
+<div class="bar"><a href="../gallery/#poster-rack">Gallery</a><a href="./README.md">Docs</a><button type="button" class="sound" aria-pressed="false">Sound off</button><button type="reset" form="edit">Reset</button></div>
+<form id="edit" aria-label="Lobby posters"><kaiju-poster-rack name="poster"></kaiju-poster-rack></form>
+<p class="output" aria-live="polite"></p>
+<script src="./poster-rack.js"></script>
+<script>
+if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');
+const form=document.querySelector('form'),el=form.firstElementChild,result=document.querySelector('.output'),button=document.querySelector('.sound');
+const display=()=>{result.textContent='Stored lobby poster: '+({ferry:'Night Ferry',lamp:'The Silent Lamp',orbit:'Last Orbit'}[new FormData(form).get('poster')]||'None')+'.';};
+button.addEventListener('click',()=>{const on=el.toggleAttribute('sound');button.textContent=on?'Sound on':'Sound off';button.setAttribute('aria-pressed',String(on));});
+el.addEventListener('change',display);form.addEventListener('reset',()=>queueMicrotask(display));display();
+</script>
+</body>
+</html>
