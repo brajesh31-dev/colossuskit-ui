@@ -456,5 +456,54 @@ const ITEMS = [
    "Use <kaiju-reel-label-press copy-text=\"REEL 06-A\"></kaiju-reel-label-press>. Listen for copy-success or select the label manually if copying is blocked.",
    "Nothing writes automatically or submits a form. The stock feeds only after actual asynchronous clipboard success."
   ]
+ },
+ {
+  "id": "cue-points",
+  "name": "Cue Points",
+  "tag": "kaiju-cue-points",
+  "sub": "Mark cue times on a miniature film editing bench.",
+  "html": "<kaiju-cue-points name=\"cues\" value=\"9,21\"></kaiju-cue-points>",
+  "hint": "Move the scarlet playhead and press Mark cue. Jump to a marked second using a cue label; Remove acts only on the current time.",
+  "shape": 0.575,
+  "narrow": false,
+  "wide": true,
+  "mb": "0.2",
+  "wire": [
+   "Use <kaiju-cue-points name=\"cues\" value=\"9,21\"></kaiju-cue-points>. Read el.value for exact cue seconds and el.playhead for the editing position.",
+   "Form data is the ordered cue list. Escape before the key seats cancels a new mark."
+  ]
+ },
+ {
+  "id": "patch-bay",
+  "name": "Patch Bay",
+  "tag": "kaiju-patch-bay",
+  "sub": "Patch a rehearsal signal on a miniature booth panel.",
+  "html": "<kaiju-patch-bay name=\"routing\"></kaiju-patch-bay>",
+  "hint": "Tap a source and a destination jack. Escape drops the loose cable; Disconnect and Undo are explicit.",
+  "shape": 0.609,
+  "narrow": false,
+  "wide": true,
+  "mb": "0.1",
+  "wire": [
+   "Use <kaiju-patch-bay name=\"routing\"></kaiju-patch-bay>. Read el.value for the committed routes and listen for change.",
+   "Arming shows a preview without changing the named form. The output is compact JSON."
+  ]
+ },
+ {
+  "id": "lens-loupe",
+  "name": "Lens Loupe",
+  "tag": "kaiju-lens-loupe",
+  "sub": "Move a physical loupe over a single contact still.",
+  "html": "<kaiju-lens-loupe name=\"inspection\"></kaiju-lens-loupe>",
+  "hint": "Drag the visible lens over the still. Keyboard arrows move it; plus and minus change the magnification.",
+  "shape": 0.611,
+  "narrow": false,
+  "wide": true,
+  "phoneShape": 0.834,
+  "mb": "0.1",
+  "wire": [
+   "Use <kaiju-lens-loupe name=\"inspection\"></kaiju-lens-loupe>. Read el.value for x, y and zoom; listen for change on commit.",
+   "Pointer preview is reversible; the form value is committed on release. There is no camera or network."
+  ]
  }
 ];
