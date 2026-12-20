@@ -125,7 +125,7 @@ const SHAPE = { password: 0.686, accordion: 0.686, progress: 1.25, drop: 0.667, 
 const plain = (s) => s.replace(/\*\*/g, '').replace(/`/g, '');
 put('gallery/items.js', `// Written by tools/docs.mjs from tools/spec.mjs. Edit the spec, not this file.
 const REPO = ${JSON.stringify(REPO)};
-const ITEMS = ${JSON.stringify(SPEC.map((c) => ({ id: c.id, name: c.name, tag: c.tag, sub: c.sub, html: c.demo.html.replace(' id="el"', ''), hint: c.demo.hint, shape: c.demo.shape ?? SHAPE[c.id], narrow: c.id === 'weather', ...(c.demo.wide ? {wide:true} : {}), mb: mb(c.id), wire: [c.docs.replace(/^then use /, 'Use '), ...c.notes.map(plain)] })), null, 1)};
+const ITEMS = ${JSON.stringify(SPEC.map((c) => ({ id: c.id, name: c.name, tag: c.tag, sub: c.sub, html: c.demo.html.replace(' id="el"', ''), hint: c.demo.hint, shape: c.demo.shape ?? SHAPE[c.id], narrow: c.id === 'weather', ...(c.demo.wide ? {wide:true} : {}), ...(c.demo.phoneShape ? {phoneShape:c.demo.phoneShape} : {}), mb: mb(c.id), wire: [c.docs.replace(/^then use /, 'Use '), ...c.notes.map(plain)] })), null, 1)};
 `);
 
 // ---- registry.json, for `npx shadcn add brajesh31-dev/colossuskit-ui/NAME`
