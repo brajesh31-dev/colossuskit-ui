@@ -404,6 +404,69 @@
         }
       ],
       "docs": "ColossusKit UI Marquee Index is a plain script that registers a custom element. Load /colossuskit-ui/marquee-index.js with a script tag (not a module), then use <kaiju-marquee-index name=\"screening\"></kaiju-marquee-index>. Read el.value for the selected title ID; listen for change. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "seat-map",
+      "type": "registry:file",
+      "title": "ColossusKit UI Seat Map",
+      "description": "Twelve individual modeled chairs are real buttons. A chair folds and turns red when selected; crossed chairs are unavailable. One file of about 0.1 MB with its artwork inside it, no dependencies, defines <kaiju-seat-map>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "kaiju",
+        "animation",
+        "seat-map",
+        "form"
+      ],
+      "files": [
+        {
+          "path": "seat-map/seat-map.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/seat-map.js"
+        }
+      ],
+      "docs": "ColossusKit UI Seat Map is a plain script that registers a custom element. Load /colossuskit-ui/seat-map.js with a script tag (not a module), then use <kaiju-seat-map name=\"seats\" unavailable=\"A4,C1\"></kaiju-seat-map>. Read el.value as comma-separated IDs in auditorium order. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "frame-compare",
+      "type": "registry:file",
+      "title": "ColossusKit UI Frame Compare",
+      "description": "A scarlet carriage sweeps across paired, camera-registered Blender exposures of a practical set. The portion on each side is controlled with a native range. One file of about 0.2 MB with its artwork inside it, no dependencies, defines <kaiju-frame-compare>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "kaiju",
+        "animation",
+        "comparison",
+        "slider"
+      ],
+      "files": [
+        {
+          "path": "frame-compare/frame-compare.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/frame-compare.js"
+        }
+      ],
+      "docs": "ColossusKit UI Frame Compare is a plain script that registers a custom element. Load /colossuskit-ui/frame-compare.js with a script tag (not a module), then use <kaiju-frame-compare name=\"nitrate\" value=\"50\"></kaiju-frame-compare>. Read el.value for nitrate plate coverage, from 0 to 100. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "subtitle-frame",
+      "type": "registry:file",
+      "title": "ColossusKit UI Subtitle Frame",
+      "description": "A visible ivory textarea and rubber sound operator at a practical optical gate. Typed characters appear literally in the frame; it never evaluates caption text. One file of about 0.3 MB with its artwork inside it, no dependencies, defines <kaiju-subtitle-frame>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "kaiju",
+        "animation",
+        "textarea",
+        "form"
+      ],
+      "files": [
+        {
+          "path": "subtitle-frame/subtitle-frame.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/subtitle-frame.js"
+        }
+      ],
+      "docs": "ColossusKit UI Subtitle Frame is a plain script that registers a custom element. Load /colossuskit-ui/subtitle-frame.js with a script tag (not a module), then use <kaiju-subtitle-frame name=\"caption\"></kaiju-subtitle-frame>. Read el.value for the caption, preserving line breaks. More: https://brajesh31-dev.github.io/colossuskit-ui/"
     }
   ]
 }
