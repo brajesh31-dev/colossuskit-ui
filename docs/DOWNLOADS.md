@@ -20,6 +20,16 @@ import '@brajesh31-dev/colossus-ticket-punch';
 
 Public npm is separate: staged versions are not installable there until the owner approves them. The GitHub release tarballs are downloadable without waiting for npm approval.
 
+## Install with shadcn
+
+The gallery's Copy install buttons use the pinned replacement-audio registry. For example:
+
+```sh
+npx shadcn add https://cdn.jsdelivr.net/gh/brajesh31-dev/colossuskit-ui@v1.0.0/r/ticket-punch.json
+```
+
+The pinned registry entries for [Password](https://gcore.jsdelivr.net/gh/brajesh31-dev/colossuskit-ui@v1.0.0/r/password.json) and [Send](https://gcore.jsdelivr.net/gh/brajesh31-dev/colossuskit-ui@v1.0.0/r/send.json) use a jsDelivr mirror.
+
 ## Use without a build step
 
 ```html
