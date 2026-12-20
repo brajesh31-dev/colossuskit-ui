@@ -1,0 +1,37 @@
+[
+  {
+    "branch": "ticket-punch-prototype",
+    "sha": "88e82b1b67c6615be7152cdd8c598d8f8a7c77a0",
+    "pr": 1
+  },
+  {
+    "branch": "matinee-companions-first-trio",
+    "sha": "88e5cc04d8110748d7a763a805652cb0d4b2de11",
+    "pr": 2
+  },
+  {
+    "branch": "matinee-companions-second-trio",
+    "sha": "0251d6a9408e364b7c38e918c1924c0bb1842e6f",
+    "pr": 3
+  },
+  {
+    "branch": "lobby-companions-third-trio",
+    "sha": "11f56af21c7a5cf34a344eff2cfe738d0c132122",
+    "pr": 4
+  },
+  {
+    "branch": "schedule-companions-fourth-trio",
+    "sha": "fa1c4f281604572f6b5650e83d4f1ac7629244bc",
+    "pr": 5
+  },
+  {
+    "branch": "final-companions-and-download-build",
+    "sha": "3f7198f6140a883023432246854fceee4a489d79",
+    "pr": 6
+  },
+  {
+    "branch": "verified-release-install-guide",
+    "sha": "c77ad3ab4f88b771dbdb66bad1059204a04bd61b",
+    "pr": 7
+  }
+]
