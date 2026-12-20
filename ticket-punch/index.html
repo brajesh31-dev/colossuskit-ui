@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket Punch · ColossusKit UI</title>
+<style>
+:root{background:#f5f1e7;color:#181713;font:16px/1.45 system-ui,sans-serif}body{max-width:820px;padding:24px 16px;margin:auto}h1{font:italic 900 clamp(2rem,8vw,5rem)/.9 "Arial Black",sans-serif;text-transform:uppercase;margin:.35em 0}.sub{color:#5d554a}.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.bar a,button{border:2px solid #181713;padding:.42rem .7rem;color:#181713;background:transparent;font:italic 800 1rem/1.1 system-ui,sans-serif;text-transform:uppercase}.bar button{background:#181713;color:#f5f1e7;cursor:pointer}form{margin:20px 0 10px}kaiju-ticket-punch{margin:auto}:focus-visible{outline:2px solid #b62415;outline-offset:3px}.embed h1,.embed .sub,.embed .bar,.embed .output{display:none}.embed{padding:0}
+</style>
+<body>
+<h1>Ticket Punch</h1>
+<p class="sub">Punch the ticket under the iron press, then click the punched stub to feed a fresh one. Press Escape to cancel a moving lever.</p>
+<div class="bar"><a href="../gallery/#ticket-punch">Gallery</a><a href="../ticket-punch/README.md">Docs</a><button type="button" data-effects aria-pressed="true">Effects on</button></div>
+<form aria-label="Ticket demo"><kaiju-ticket-punch name="admission" ticket="BALC C-07"></kaiju-ticket-punch></form>
+<p class="output" aria-live="polite">Unpunched · No ticket submitted</p>
+<script src="ticket-punch.js"></script>
+<script src="../gallery/effects.js"></script>
+<script>
+if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');
+const form=document.querySelector('form'), el=form.firstElementChild, result=document.querySelector('.output');
+form.addEventListener('submit',e=>e.preventDefault());
+el.addEventListener('change',()=>{result.textContent=el.value?'Punched · '+new FormData(form).get('admission'):'Unpunched · No ticket submitted';});
+</script>
+</body>
+</html>
