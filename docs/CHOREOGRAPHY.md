@@ -7,6 +7,9 @@ The companion controls take the original gallery's miniature-set approach: physi
 | [Ticket Punch](../making-of/ticket-punch/CHOREOGRAPHY.md) | Press the red grip over a loaded ticket. | The hole appears when the arm reaches its seat, then the arm returns. A fresh ticket clears the form value. |
 | [Splice Tray](../making-of/splice-tray/CHOREOGRAPHY.md) | Lift a labeled tin and carry it to a numbered place, or tap two tin positions. | The visible slot preview is reversible. The actual reorder becomes the form value only when committed. |
 | [Marquee Index](../making-of/marquee-index/CHOREOGRAPHY.md) | Filter the screening titles, then choose one on the letterboard. | Searching alone does not submit a value. Selecting a row seats its lit lettering and writes the chosen title ID. |
+| [Seat Map](../making-of/seat-map/CHOREOGRAPHY.md) | Tap the actual upholstered chair or use Space/Enter. | The fold ends in scarlet, then exact seat IDs are available to the form. |
+| [Frame Compare](../making-of/frame-compare/CHOREOGRAPHY.md) | Move the scarlet carriage across two registered exposures. | The seam follows the carriage; the form value commits when the gesture ends. |
+| [Subtitle Frame](../making-of/subtitle-frame/CHOREOGRAPHY.md) | Type on the ivory slip. | The projected characters follow the textarea; focus illuminates the booth’s scarlet lamp. |
 
 ## Keep it tactile
 
