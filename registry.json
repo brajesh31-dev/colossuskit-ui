@@ -592,6 +592,69 @@
         }
       ],
       "docs": "ColossusKit UI Reel Label Press is a plain script that registers a custom element. Load /colossuskit-ui/reel-label-press.js with a script tag (not a module), then use <kaiju-reel-label-press copy-text=\"REEL 06-A\"></kaiju-reel-label-press>. Listen for copy-success or select the label manually if copying is blocked. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "cue-points",
+      "type": "registry:file",
+      "title": "ColossusKit UI Cue Points",
+      "description": "Move the red playhead on a practical cue rail, then press the physical key to mark or remove an exact time. Seeking alone does not alter stored cues. One file of about 0.2 MB with its artwork inside it, no dependencies, defines <kaiju-cue-points>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "kaiju",
+        "animation",
+        "timeline",
+        "form"
+      ],
+      "files": [
+        {
+          "path": "cue-points/cue-points.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/cue-points.js"
+        }
+      ],
+      "docs": "ColossusKit UI Cue Points is a plain script that registers a custom element. Load /colossuskit-ui/cue-points.js with a script tag (not a module), then use <kaiju-cue-points name=\"cues\" value=\"9,21\"></kaiju-cue-points>. Read el.value for exact cue seconds and el.playhead for the editing position. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "patch-bay",
+      "type": "registry:file",
+      "title": "ColossusKit UI Patch Bay",
+      "description": "Pick one physical source socket and one destination to seat an original visible cord. The two banks model only an editing form, not a connected device. One file of about 0.1 MB with its artwork inside it, no dependencies, defines <kaiju-patch-bay>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "kaiju",
+        "animation",
+        "routing",
+        "form"
+      ],
+      "files": [
+        {
+          "path": "patch-bay/patch-bay.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/patch-bay.js"
+        }
+      ],
+      "docs": "ColossusKit UI Patch Bay is a plain script that registers a custom element. Load /colossuskit-ui/patch-bay.js with a script tag (not a module), then use <kaiju-patch-bay name=\"routing\"></kaiju-patch-bay>. Read el.value for the committed routes and listen for change. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "lens-loupe",
+      "type": "registry:file",
+      "title": "ColossusKit UI Lens Loupe",
+      "description": "A separately modeled iron loupe magnifies the very same artwork beneath the glass, with precise positions and native keyboard zoom. One file of about 0.1 MB with its artwork inside it, no dependencies, defines <kaiju-lens-loupe>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "kaiju",
+        "animation",
+        "inspection",
+        "form"
+      ],
+      "files": [
+        {
+          "path": "lens-loupe/lens-loupe.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/lens-loupe.js"
+        }
+      ],
+      "docs": "ColossusKit UI Lens Loupe is a plain script that registers a custom element. Load /colossuskit-ui/lens-loupe.js with a script tag (not a module), then use <kaiju-lens-loupe name=\"inspection\"></kaiju-lens-loupe>. Read el.value for x, y and zoom; listen for change on commit. More: https://brajesh31-dev.github.io/colossuskit-ui/"
     }
   ]
 }
