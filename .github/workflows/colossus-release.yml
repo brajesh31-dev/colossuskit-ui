@@ -1,0 +1,140 @@
+name: Verify and release full ColossusKit UI
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/colossus-release.yml'
+      - 'tools/colossus-*'
+  push:
+    branches: [main]
+    paths: ['.github/colossus-release.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: colossus-full-release-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  TAG: v1.0.0
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Build and inspect replacement audio and all packages
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          mkdir -p "$RUNNER_TEMP/sound"
+          python tools/colossus-audio.py . "$RUNNER_TEMP/sound"
+          node tools/colossus-pack.mjs . "$RUNNER_TEMP/sound" "$RUNNER_TEMP/full"
+          git diff --exit-code
+      - name: Verify 31 downloaded demos and decoded audio
+        run: |
+          npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.66.1
+          npx --no-install playwright-core install --with-deps chromium
+          node tools/colossus-release-browser.mjs "$RUNNER_TEMP/full"
+      - name: Hash the tested source and packages
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/full"
+          find "colossuskit-ui-$TAG" -type f -print | LC_ALL=C sort | zip -q -X "colossuskit-ui-$TAG.zip" -@
+          sha256sum *.tgz *.zip pack-manifest.json > SHA256SUMS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: full-colossus-v1.0.0
+          path: |
+            ${{ runner.temp }}/full/*.tgz
+            ${{ runner.temp }}/full/*.zip
+            ${{ runner.temp }}/full/pack-manifest.json
+            ${{ runner.temp }}/full/SHA256SUMS
+          if-no-files-found: error
+  github-release:
+    if: github.repository == 'brajesh31-dev/colossuskit-ui' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    permissions:
+      contents: write
+      actions: read
+      packages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@brajesh31-dev'
+      - name: Require one marker file on the exact verified main
+        run: |
+          set -euo pipefail
+          name='.github/colossus-release.json'
+          sha="$(jq -er 'select(.scope=="all-31-replacement-audio" and .version=="1.0.0").verified_ref' "$name")"
+          [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git rev-parse HEAD^)" = "$sha"
+          test "$(git diff-tree --no-commit-id --name-only -r HEAD)" = "$name"
+          test "$GITHUB_SHA" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          gh api -X GET "repos/$GITHUB_REPOSITORY/actions/runs" -f "head_sha=$sha" -F per_page=50 | jq -e '([.workflow_runs[] | select(.head_branch=="main" and .conclusion=="success") | .name] | unique) as $n | all(["Verify ColossusKit companion gallery","Deploy ColossusKit UI"][]; . as $name | ($n|index($name))!=null)'
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >"$RUNNER_TEMP/tag-found" 2>"$RUNNER_TEMP/tag-error"; then
+            echo 'Tag already exists. Inspect it rather than retrying this workflow.'; exit 1
+          else
+            grep -q '(HTTP 404)' "$RUNNER_TEMP/tag-error"
+          fi
+      - uses: actions/download-artifact@v7
+        with:
+          name: full-colossus-v1.0.0
+          path: ${{ runner.temp }}/full
+      - name: Publish only the tested, clean tagged source snapshot
+        run: |
+          set -euo pipefail
+          full="$RUNNER_TEMP/full"
+          cd "$full"
+          sha256sum -c SHA256SUMS
+          unzip -q "colossuskit-ui-$TAG.zip"
+          cd "colossuskit-ui-$TAG"
+          git init -q --initial-branch=main
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          while IFS= read -r path; do
+            git add -- "$path"
+            git commit -q -m "Export verified ColossusKit source: $path"
+            test "$(git diff-tree --root --no-commit-id -r --name-only HEAD | wc -l)" = 1
+          done < <(find . -path ./.git -prune -o -type f -print | LC_ALL=C sort)
+          git tag -a "$TAG" -m "Verified replacement-audio download edition from $GITHUB_SHA"
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          git push origin "refs/tags/$TAG:refs/tags/$TAG"
+          gh api "repos/$GITHUB_REPOSITORY/zipball/$TAG" >"$full/automatic.zip"
+          python - "$full/automatic.zip" "$full/colossuskit-ui-$TAG.zip" <<'PY'
+          import sys, zipfile
+          def members(p):
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None
+                  ns=[x for x in z.namelist() if not x.endswith('/')]
+                  assert len(ns)==len(set(ns))
+                  return {n.split('/',1)[1]:z.read(n) for n in ns}
+          a,b=(members(x) for x in sys.argv[1:])
+          assert a==b and len(a)>350
+          print(len(a),'exact files in both public and tested ZIPs')
+          PY
+      - name: Attach verified artifacts to the GitHub release
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/full"
+          gh release create "$TAG" ./*.tgz "./colossuskit-ui-$TAG.zip" ./pack-manifest.json ./SHA256SUMS --repo "$GITHUB_REPOSITORY" --verify-tag --title "ColossusKit UI $TAG" --notes 'All 31 props, individual installs and one umbrella. The downloadable edition preserves the artwork and interaction code, with newly synthesized effects and music, and font notices. The existing live gallery is unchanged. See SOUND-CREDITS.md in the archive and SHA256SUMS here. npm approval is separate.'
+          test "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets|length')" = 35
+      - name: Publish and verify GitHub Packages, not public npm
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: node tools/colossus-github-packages.mjs "$RUNNER_TEMP/full"
