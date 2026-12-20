@@ -309,5 +309,54 @@ const ITEMS = [
    "Text filters the board but does not submit a value. A chosen screening is supplied under the component’s name.",
    "Real input and result buttons, with keyboard, touch and reduced motion."
   ]
+ },
+ {
+  "id": "seat-map",
+  "name": "Seat Map",
+  "tag": "kaiju-seat-map",
+  "sub": "Choose seats in a miniature Bijou auditorium.",
+  "html": "<kaiju-seat-map name=\"seats\" unavailable=\"A4,C1\"></kaiju-seat-map>",
+  "hint": "Tap a visible chair to select or release it. Arrows change focus; the demo allows up to four seats.",
+  "shape": 0.61,
+  "narrow": false,
+  "wide": true,
+  "mb": "0.1",
+  "wire": [
+   "Use <kaiju-seat-map name=\"seats\" unavailable=\"A4,C1\"></kaiju-seat-map>. Read el.value as comma-separated IDs in auditorium order.",
+   "Native buttons, form reset, unavailable seats and a selection limit. Escape cancels before contact."
+  ]
+ },
+ {
+  "id": "frame-compare",
+  "name": "Frame Compare",
+  "tag": "kaiju-frame-compare",
+  "sub": "Compare two registered views of the same miniature set.",
+  "html": "<kaiju-frame-compare name=\"nitrate\" value=\"50\"></kaiju-frame-compare>",
+  "hint": "Drag the scarlet carriage or scrub the film window. Keyboard Home/End and arrows adjust it as well.",
+  "shape": 0.568,
+  "narrow": false,
+  "wide": true,
+  "mb": "0.2",
+  "wire": [
+   "Use <kaiju-frame-compare name=\"nitrate\" value=\"50\"></kaiju-frame-compare>. Read el.value for nitrate plate coverage, from 0 to 100.",
+   "The clip previews movement; the named form value changes only when the comparison is committed. Escape cancels."
+  ]
+ },
+ {
+  "id": "subtitle-frame",
+  "name": "Subtitle Frame",
+  "tag": "kaiju-subtitle-frame",
+  "sub": "Write a two-line caption on an optical dubbing booth.",
+  "html": "<kaiju-subtitle-frame name=\"caption\"></kaiju-subtitle-frame>",
+  "hint": "Tap the ivory slip and type. Enter starts a new line; the film frame shows the actual text.",
+  "shape": 0.611,
+  "narrow": false,
+  "wide": true,
+  "phoneShape": 0.847,
+  "mb": "0.3",
+  "wire": [
+   "Use <kaiju-subtitle-frame name=\"caption\"></kaiju-subtitle-frame>. Read el.value for the caption, preserving line breaks.",
+   "The native caption field is limited to 72 UTF-16 units and supplies its text in FormData."
+  ]
  }
 ];
