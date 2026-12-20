@@ -1,6 +1,6 @@
 # ColossusKit UI
 
-Nineteen ordinary UI controls, each staged as a scene from a monster movie shot on miniatures. The password field is a pair of blast doors with something behind them. The progress bar is a tower being climbed. The file drop is a toad with a road for a tongue. Under every scene is a real control, so they work with a keyboard and inside a form.
+Twenty-two ordinary UI controls, each staged as a scene from a monster movie shot on miniatures. The password field is a pair of blast doors with something behind them. The progress bar is a tower being climbed. The file drop is a toad with a road for a tongue. Under every scene is a real control, so they work with a keyboard and inside a form.
 
 Each one is a single file that defines a custom element, with its monster, scenery and sound inside it, so there is nothing else to fetch. No dependencies, no build step for you. The code is MIT licensed. See [sound credits](SOUND-CREDITS.md) for the embedded audio.
 
@@ -8,7 +8,7 @@ Each one is a single file that defines a custom element, with its monster, scene
 
 By [Brajesh Kumar (@brajesh31-dev)](https://github.com/brajesh31-dev)
 
-## The nineteen
+## The twenty-two
 
 | | element | the scene |
 |---|---|---|
@@ -31,6 +31,9 @@ By [Brajesh Kumar (@brajesh31-dev)](https://github.com/brajesh31-dev)
 | [Ticket Punch](ticket-punch/) | `<kaiju-ticket-punch>` | Press the scarlet grip to punch a miniature cinema ticket, or lift the punched stub to feed a fresh one. |
 | [Splice Tray](splice-tray/) | `<kaiju-splice-tray>` | Reorder three theater reels in an editor’s metal tray. |
 | [Marquee Index](marquee-index/) | `<kaiju-marquee-index>` | Find a screening on the theater’s porcelain letterboard. |
+| [Seat Map](seat-map/) | `<kaiju-seat-map>` | Choose seats in a miniature Bijou auditorium. |
+| [Frame Compare](frame-compare/) | `<kaiju-frame-compare>` | Compare two registered views of the same miniature set. |
+| [Subtitle Frame](subtitle-frame/) | `<kaiju-subtitle-frame>` | Write a two-line caption on an optical dubbing booth. |
 
 ## The look
 
@@ -49,7 +52,7 @@ python3 -m http.server 8000     # from this folder
 # open http://localhost:8000/
 ```
 
-That opens the gallery with all nineteen live. Each folder also has its own demo page.
+That opens the gallery with all twenty-two live. Each folder also has its own demo page.
 
 ## Use one
 
