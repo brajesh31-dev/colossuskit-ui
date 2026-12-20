@@ -80,9 +80,12 @@
 // ../skills/colossuskit-ui/core.js is loaded first only for the two typefaces; each control carries its own copy.
 const SKILL = { url: new URL('../skills/colossuskit-ui/SKILL.md', location.href).href, install: `npx skills add ${REPO}` };
 const fileUrl = (id) => new URL(`../${id}/${id}.js`, location.href).href;
+const downloadRoot = `/gh/${REPO}@v1.0.0/`;
+const downloadFile = (id) => `https://cdn.jsdelivr.net${downloadRoot}${id}/${id}.js`;
+const downloadRegistry = (id) => `https://${['password','send'].includes(id) ? 'gcore' : 'cdn'}.jsdelivr.net${downloadRoot}r/${id}.json`;
 const prompt = (it) => [
   `Add the ColossusKit UI ${it.name.toLowerCase()} to my app. It is a single JavaScript file with no dependencies that defines a <${it.tag}> element.`,
-  `1. Get the file from ${fileUrl(it.id)} and save it in my project as public/colossuskit-ui/${it.id}.js. Do not rewrite it or split it up: the artwork is inside it, which is why it is about ${it.mb} MB.`,
+  `1. Get the replacement-audio file from ${downloadFile(it.id)} and save it in my project as public/colossuskit-ui/${it.id}.js. Do not rewrite it or split it up: the artwork is inside it, which is why it is about ${it.mb} MB.`,
   `2. Load it with a plain script tag (not type="module"). If the page is heavy already, add the script when the control is about to be shown, not in the head.`,
   ...it.wire.map((l, i) => `${i + 3}. ${l}`),
   `${it.wire.length + 3}. It fills the width it is given, up to about ${it.wide ? 760 : it.narrow ? 350 : 490} pixels, and keeps its shape. It is made for a light, warm page background (#f5f1e7). It holds still for prefers-reduced-motion.`,
@@ -107,7 +110,7 @@ for (const [n, it] of ITEMS.entries()) {
   const say = (why, what) => { said.innerHTML = '<b></b> &nbsp;'; said.firstChild.textContent = why; said.append(what ?? 'value: ' + (it.id === 'password' ? '•'.repeat((el.value || '').length) || 'nothing' : show(el.value))); };
   for (const type of ['input', 'change', 'send', 'start', 'finish', 'complete']) el.addEventListener(type, () => say(type));
   card.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
-  card.querySelector('[data-copy=cmd]').addEventListener('click', () => copy(`npx shadcn add ${REPO}/${it.id}`, 'Install command', say));
+  card.querySelector('[data-copy=cmd]').addEventListener('click', () => copy(`npx shadcn add ${downloadRegistry(it.id)}`, 'Install command', say));
   card.querySelector('[data-copy=prompt]').addEventListener('click', () => copy(prompt(it), 'Prompt', say));
   want.set(card, () => { const s = document.createElement('script'); s.src = fileUrl(it.id); s.onload = () => say('ready'); s.onerror = () => say('error', 'could not load ' + it.id + '.js'); document.head.append(s); });
 }
