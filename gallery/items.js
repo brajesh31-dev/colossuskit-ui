@@ -358,5 +358,54 @@ const ITEMS = [
    "Use <kaiju-subtitle-frame name=\"caption\"></kaiju-subtitle-frame>. Read el.value for the caption, preserving line breaks.",
    "The native caption field is limited to 72 UTF-16 units and supplies its text in FormData."
   ]
+ },
+ {
+  "id": "intermission-clock",
+  "name": "Intermission Clock",
+  "tag": "kaiju-intermission-clock",
+  "sub": "A lobby stopwatch for the interval between shows.",
+  "html": "<kaiju-intermission-clock name=\"seconds\" duration=\"45\"></kaiju-intermission-clock>",
+  "hint": "Press the red plunger to start or pause. The Reset plate returns the hand to its cue.",
+  "shape": 0.6,
+  "narrow": false,
+  "wide": true,
+  "mb": "0.1",
+  "wire": [
+   "Use <kaiju-intermission-clock name=\"seconds\" duration=\"45\"></kaiju-intermission-clock>. Read el.value for remaining seconds and listen for complete.",
+   "Monotonic deadlines preserve accurate remaining time. No automatic start or audio."
+  ]
+ },
+ {
+  "id": "soundstage-marker",
+  "name": "Soundstage Marker",
+  "tag": "kaiju-soundstage-marker",
+  "sub": "Place a scarlet rehearsal mark on the miniature stage floor.",
+  "html": "<kaiju-soundstage-marker name=\"floor-mark\" value=\"50,50\"></kaiju-soundstage-marker>",
+  "hint": "Drag the scarlet puck or click the marked floor. The native X and Y controls are keyboard-editable.",
+  "shape": 0.568,
+  "narrow": false,
+  "wide": true,
+  "mb": "0.1",
+  "wire": [
+   "Use <kaiju-soundstage-marker name=\"floor-mark\" value=\"50,50\"></kaiju-soundstage-marker>. Read el.value as {x,y} and listen for change.",
+   "The form serializes x,y only upon commit. Escape cancels preview movement."
+  ]
+ },
+ {
+  "id": "program-pocket",
+  "name": "Program Pocket",
+  "tag": "kaiju-program-pocket",
+  "sub": "Pull the red tab for a miniature lobby program.",
+  "html": "<kaiju-program-pocket></kaiju-program-pocket>",
+  "hint": "Click or tap the scarlet Program tab. Close the sheet with Escape, its close button, or an outside tap.",
+  "shape": 0.611,
+  "narrow": false,
+  "wide": true,
+  "phoneShape": 0.87,
+  "mb": "0.1",
+  "wire": [
+   "Use <kaiju-program-pocket></kaiju-program-pocket>. Read el.open or listen for change.",
+   "The popover opens from a real tab and preserves keyboard focus. Programmatic open changes are silent."
+  ]
  }
 ];
