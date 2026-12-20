@@ -362,6 +362,48 @@
         }
       ],
       "docs": "ColossusKit UI Ticket Punch is a plain script that registers a custom element. Load /colossuskit-ui/ticket-punch.js with a script tag (not a module), then use <kaiju-ticket-punch name=\"admission\"></kaiju-ticket-punch>. Read el.value (0 or 1) or listen for change. A named field submits only a punched ticket. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "splice-tray",
+      "type": "registry:file",
+      "title": "ColossusKit UI Splice Tray",
+      "description": "Three independently modeled film tins rest in a riveted editing tray with a miniature rubber clerk. Drag a labeled tin or tap its origin and destination to move it. One file of about 0.2 MB with its artwork inside it, no dependencies, defines <kaiju-splice-tray>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "kaiju",
+        "animation",
+        "reorder",
+        "form"
+      ],
+      "files": [
+        {
+          "path": "splice-tray/splice-tray.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/splice-tray.js"
+        }
+      ],
+      "docs": "ColossusKit UI Splice Tray is a plain script that registers a custom element. Load /colossuskit-ui/splice-tray.js with a script tag (not a module), then use <kaiju-splice-tray name=\"reels\"></kaiju-splice-tray>. Read el.value for the committed order; listen for change. More: https://brajesh31-dev.github.io/colossuskit-ui/"
+    },
+    {
+      "name": "marquee-index",
+      "type": "registry:file",
+      "title": "ColossusKit UI Marquee Index",
+      "description": "A working type-to-filter cinema board with three screening reels. Choose an illuminated result to commit its actual title ID. One file of about 0.4 MB with its artwork inside it, no dependencies, defines <kaiju-marquee-index>.",
+      "author": "Brajesh Kumar <https://github.com/brajesh31-dev>",
+      "categories": [
+        "kaiju",
+        "animation",
+        "search",
+        "form"
+      ],
+      "files": [
+        {
+          "path": "marquee-index/marquee-index.js",
+          "type": "registry:file",
+          "target": "~/public/colossuskit-ui/marquee-index.js"
+        }
+      ],
+      "docs": "ColossusKit UI Marquee Index is a plain script that registers a custom element. Load /colossuskit-ui/marquee-index.js with a script tag (not a module), then use <kaiju-marquee-index name=\"screening\"></kaiju-marquee-index>. Read el.value for the selected title ID; listen for change. More: https://brajesh31-dev.github.io/colossuskit-ui/"
     }
   ]
 }
