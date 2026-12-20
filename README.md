@@ -63,6 +63,10 @@ python3 -m http.server 8000     # from this folder
 
 That opens the gallery with all thirty-one live. Each folder also has its own demo page.
 
+## Downloads
+
+For the replacement-audio edition, use [v1.0.0 on GitHub](https://github.com/brajesh31-dev/colossuskit-ui/releases/tag/v1.0.0). The [install guide](docs/DOWNLOADS.md) covers the umbrella package `@brajesh31-dev/colossuskit-ui`, individual installs such as `@brajesh31-dev/colossus-ticket-punch`, and the pinned browser and registry URLs.
+
 ## Use one
 
 Each is a single file that defines an element. Install it with the shadcn CLI, which puts the file in `public/colossuskit-ui/`:
